@@ -938,7 +938,7 @@ document.addEventListener('click', async e => {
  document.addEventListener('click', e => { const a = e.target.closest('a[href^="#"]'); if (!a) return; const h = a.getAttribute('href').slice(1); if (!h) return; e.preventDefault(); const id = h === 'top' ? 'home' : h; if (location.hash === '#' + id) showPage(id); else location.hash = id; document.getElementById('menuBtn').querySelector('.mlab').textContent = 'Menu'; document.getElementById('menuBtn').setAttribute('aria-expanded','false'); });
  const hdr = document.getElementById('hdr');
  let lastY = scrollY;
- const onScroll = () => { const y = scrollY; hdr.classList.toggle('solid', y > (document.body.dataset.route === 'home' ? (document.getElementById('top').offsetHeight - innerHeight) * .33 : innerHeight * .6) || ['legal', 'amenities', 'plots', 'location'].includes(document.body.dataset.route) || (document.body.dataset.route === 'visit' && innerWidth > 700)); const he = document.body.dataset.route === 'home' ? document.getElementById('top').offsetHeight : innerHeight; hdr.classList.toggle('away', y > he && y > lastY + 4); if (y < lastY - 4 || y < he) hdr.classList.remove('away'); lastY = y; };
+ const onScroll = () => { const y = scrollY; hdr.classList.toggle('solid', (document.body.dataset.route === 'home' && document.getElementById('top').classList.contains('still')) || y > (document.body.dataset.route === 'home' ? (document.getElementById('top').offsetHeight - innerHeight) * .33 : innerHeight * .6) || ['legal', 'amenities', 'plots', 'location'].includes(document.body.dataset.route) || (document.body.dataset.route === 'visit' && innerWidth > 700)); const he = document.body.dataset.route === 'home' ? document.getElementById('top').offsetHeight : innerHeight; hdr.classList.toggle('away', y > he && y > lastY + 4); if (y < lastY - 4 || y < he) hdr.classList.remove('away'); lastY = y; };
  addEventListener('scroll', onScroll, { passive: true });
  /* pages: one hash per page, links to sections open their page */
  const PAGES = ['home', 'amenities', 'plots', 'location', 'visit', 'legal'];
@@ -1145,7 +1145,7 @@ document.addEventListener('click', async e => {
     Both pictures share the same four ground points, so the view moves from the drone's position to the render's while the land changes */
  {
   const film = document.getElementById('top'), stage = film.querySelector('.stage'), cv = stage.querySelector('canvas'), note = stage.querySelector('.ai'), gl = !calm && cv.getContext('webgl', { antialias: false, alpha: true, premultipliedAlpha: false });
-  const done = () => { film.classList.add('still'); document.body.classList.remove('landday'); };
+  const done = () => { film.classList.add('still'); document.body.classList.remove('landday'); onScroll(); };
   if (!gl) done(); else {
    const big = Math.max(innerWidth, innerHeight * 1.2) * Math.min(devicePixelRatio, 2) > 1500, load = s => new Promise((ok, no) => { const i = new Image(); i.onload = () => i.decode().catch(() => {}).then(() => ok(i)); i.onerror = no; i.src = s; });
    const QR = [[.3194, .1806], [.6333, .1833], [.6639, .3306], [.2694, .3322]], QD = [[.2514, .289], [.709, .3166], [.5883, .429], [.1269, .4002]];
