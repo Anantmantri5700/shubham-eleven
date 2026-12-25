@@ -24,7 +24,7 @@
 <meta name="twitter:card" content="summary_large_image">
 <link rel="icon" type="image/png" sizes="64x64" href="brand/favicon.png">
 <link rel="apple-touch-icon" href="brand/apple-touch-icon.png">
-<link rel="preload" as="image" href="img/r26.webp" imagesrcset="img/r26-1200.webp 1200w, img/r26.webp 2400w" imagesizes="100vw" fetchpriority="high">
+<link rel="preload" as="image" href="img/land.webp" imagesrcset="img/land-1200.webp 1440w, img/land.webp 2880w" imagesizes="100vw" fetchpriority="high">
 <link rel="preload" href="brand/ysabeau-office.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="brand/Donatello.ttf" as="font" type="font/ttf" crossorigin>
 <style>
@@ -521,16 +521,20 @@ section[data-page],footer{transition:opacity .2s}
 .arch>.palms{left:27.125%;top:29.926%;right:auto;bottom:auto;width:45%;height:23.407%;pointer-events:none}
 .arch>svg{pointer-events:none;overflow:visible;fill:none}
 .arch .a1{stroke:#FFFAEC;stroke-width:8}.arch .a2{stroke:#E2BC68;stroke-width:2.6}
-.arch text{fill:#FFFAEC;font:400 74px var(--display);text-anchor:middle;stroke:#FFFAEC;stroke-width:1.1}
+/*t*/.arch text{fill:#FFFAEC;font:400 calc(74px*var(--g,1)) var(--display);text-anchor:middle;stroke:#FFFAEC;stroke-width:1.1}
 .arch .ring{stroke:#FFFAEC;stroke-width:2.5;opacity:0}
 .arch .foot{fill:#FFFAEC}
-.plan .cap0{height:clamp(40px,5vw,72px)}
+.plan .cap0{padding-block:16px clamp(40px,5vw,72px);font-size:16px;min-height:3.2em;box-sizing:content-box;color:rgba(245,237,216,.86);max-width:1320px}
+.grip{position:absolute;z-index:3;width:56px;height:56px;margin:-28px 0 0 -28px;padding:0;border:0;background:none;border-radius:50%;cursor:grab;touch-action:none;opacity:0;visibility:hidden;transition:opacity .4s}
+.grip.on{opacity:1;visibility:visible}.grip.held{cursor:grabbing}
+.grip:before{content:"";position:absolute;inset:8px;border-radius:50%;background:#FFFAEC;transition:transform .35s var(--spring)}.grip.held:before,.grip:hover:before{transform:scale(1.14)}
+.grip svg{position:absolute;inset:0;margin:auto;width:24px;height:24px;stroke:var(--indigo);fill:none;stroke-width:1.6}
 /* gate to plot: an endless strip */
-.wtrack{display:block;overflow:hidden;padding:0;touch-action:pan-y;user-select:none;-webkit-user-select:none;outline-offset:-4px}
+.wtrack{display:block;overflow:hidden;overflow:clip;scroll-snap-type:none;padding:0;touch-action:pan-y;user-select:none;-webkit-user-select:none;outline-offset:-4px}
 .wtrack.drag{cursor:grabbing}
 .wdots i.go:after{transform-origin:100% 50%}
 .wtrack .strip{position:relative;margin-left:var(--in);width:min(80vw,max(1120px,46vw));display:grid}
-.wtrack .slide{grid-area:1/1;width:100%;will-change:transform}
+.wtrack .slide{scroll-snap-align:none;grid-area:1/1;width:100%;will-change:transform}
 .slide .im{overflow:hidden}.slide .im img{width:112%;max-width:none;margin-left:-6%;will-change:transform;pointer-events:none}
 .wdots{display:flex;gap:8px;padding-top:26px}
 .wdots button{flex:0 1 72px;height:28px;padding:0;border:0;background:none;cursor:pointer;display:flex;align-items:center}
@@ -577,12 +581,34 @@ body:not(.unlocked) .ams li:nth-child(n+2){filter:blur(6px);opacity:.7;user-sele
 @media(max-width:1120px){.hnav{gap:20px}}
 @media(max-width:700px){
  .arch{width:150.5%;margin-left:-22.2%}
- .arch text{font-size:92px}.arch .a1{stroke-width:9}.arch .a2{stroke-width:3.4}
+ .arch text{font-size:calc(92px*var(--g,1))}.arch .a1{stroke-width:9}.arch .a2{stroke-width:3.4}
  .wtrack .strip{margin-left:20px;width:84vw}
  .slide .im img{aspect-ratio:1/1.05}
  .wdots{padding:18px 20px 0}.wdots button{flex:1}
 }
 .lb .stage{grid-template-rows:minmax(0,1fr)}.lb .stage img{min-height:0}
+/* the opening */
+.film{height:260svh;overflow:visible;overflow:clip}.film:after{display:none}
+.film .stage{position:sticky;top:0;height:100svh;min-height:600px;overflow:hidden;background:#cfd6d2}
+.film .stage>img,.film canvas{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.film .base{object-position:42% 50%}.film .after{display:none}
+.film canvas{opacity:0;transition:opacity .4s}
+.film .stage:after{content:"";position:absolute;inset:45% 0 0;background:linear-gradient(180deg,rgba(13,27,18,0),rgba(13,27,18,.62) 45%,rgba(13,27,18,.88));pointer-events:none}
+.film.still{height:100svh;min-height:600px}.film.still .after{display:block}.film.still .base,.film.still canvas{display:none}
+.film h1{transform:scale(calc(1 - .4*var(--k,0)));transform-origin:0 100%}
+.film .ai{text-align:right}.film .ai span{transition:opacity .4s}.film .n2{position:absolute;right:0;bottom:0;white-space:nowrap;opacity:0}.film .ai.built .n1,.film.still .n1{opacity:0}.film .ai.built .n2,.film.still .n2{opacity:1}
+.landday header:not(.solid){color:var(--ink)}.landday header:not(.solid) .logo .light{opacity:0}.landday header:not(.solid) .logo .dark{opacity:1}
+.menu-open.landday header .logo .dark{opacity:0!important}.menu-open.landday header .logo .light{opacity:1!important}
+@media(max-width:700px){.film .ai{text-align:left}.film .n2{left:0;right:auto}.film{height:230svh}}
+/* the menu bar turns solid once the view reaches the town */
+/* gate beside the form */
+.vpic .lit{-webkit-mask:linear-gradient(90deg,#000 var(--l,0%),transparent calc(var(--l,0%) + 25%));mask:linear-gradient(90deg,#000 var(--l,0%),transparent calc(var(--l,0%) + 25%))}
+#gate{position:fixed;inset:0;z-index:80;background:#0b1016;color:#FFFAEC;overflow:hidden;outline:0}
+#gate img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:50% 50%;transform-origin:51% 58%}
+#gate .lay{opacity:0;transform-origin:50% 50%}
+#gate h2{position:absolute;inset:9vh 24px auto;text-align:center;font-size:clamp(46px,7vw,110px);opacity:0}
+.gend{position:absolute;inset:auto 0 0;display:flex;flex-wrap:wrap;gap:12px;justify-content:center;padding:22px 20px calc(22px + env(safe-area-inset-bottom));background:var(--paper);color:var(--ink)}
+@media(max-width:700px){#gate img{object-position:51% 50%}.gend .btn{flex:1 1 100%}}
 </style>
 <script type="application/ld+json">[{"@context": "https://schema.org", "@type": "Organization", "name": "Shubham Group", "legalName": "Shubham Real Infra Pvt. Ltd.", "url": "https://shubhamgroupindore.com", "logo": "https://eleven.shubhamgroupindore.com/brand/apple-touch-icon.png", "telephone": "+91-9039096340", "sameAs": ["https://www.youtube.com/@ShubhamGroupIND"]}, {"@context": "https://schema.org", "@type": "Place", "name": "Shubham Eleven", "description": "327 RERA-approved residential plots on 14.5 acres near Bicholi Mardana, Indore, with gardens running between the rows.", "url": "https://eleven.shubhamgroupindore.com/", "image": "https://eleven.shubhamgroupindore.com/img/og.jpg", "address": {"@type": "PostalAddress", "streetAddress": "UNO Business Park Road, Dudhiya, near Bicholi Mardana", "addressLocality": "Indore", "addressRegion": "Madhya Pradesh", "postalCode": "452016", "addressCountry": "IN"}, "geo": {"@type": "GeoCoordinates", "latitude": 22.685688, "longitude": 75.948516}, "telephone": "+91-9039096340", "amenityFeature": [{"@type": "LocationFeatureSpecification", "name": "Clubhouse", "value": true}, {"@type": "LocationFeatureSpecification", "name": "Jogging track", "value": true}, {"@type": "LocationFeatureSpecification", "name": "Pickleball court", "value": true}, {"@type": "LocationFeatureSpecification", "name": "Children's play area", "value": true}, {"@type": "LocationFeatureSpecification", "name": "24x7 security", "value": true}, {"@type": "LocationFeatureSpecification", "name": "Underground electrification", "value": true}]}, {"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "Is Shubham Eleven approved?", "acceptedAnswer": {"@type": "Answer", "text": "Yes. Its MP RERA number is P-OTH-26-6745, and the layout is sanctioned by Town and Country Planning (TNCP)."}}, {"@type": "Question", "name": "Which plot sizes are there?", "acceptedAnswer": {"@type": "Answer", "text": "Mostly 800, 1,000, 1,250 and 1,500 sq ft. There are also 900 sq ft plots and a few larger ones."}}, {"@type": "Question", "name": "What is a garden-facing plot?", "acceptedAnswer": {"@type": "Answer", "text": "Its front opens towards a garden, across a 9 m road. The house opposite is about 100 ft away."}}, {"@type": "Question", "name": "When will the development be complete?", "acceptedAnswer": {"@type": "Answer", "text": "Our target is March 2028 for the roads, gardens, underground wiring and plot boundary walls. The completion date on our RERA registration is later, because it is the legal outer limit."}}, {"@type": "Question", "name": "When can I start building my house?", "acceptedAnswer": {"@type": "Answer", "text": "Once the colony receives its completion certificate (CC). We will tell every owner as soon as it arrives."}}, {"@type": "Question", "name": "Can I take a home loan for the plot?", "acceptedAnswer": {"@type": "Answer", "text": "Yes, from all major banks, including Axis Bank, HDFC Bank and ICICI Bank. Most leading banks have already approved the project."}}, {"@type": "Question", "name": "Can I visit at the weekend?", "acceptedAnswer": {"@type": "Answer", "text": "Yes. Choose “A site visit” in the form and our team will call you to fix a time."}}, {"@type": "Question", "name": "I live outside Indore. Can I see it before I travel?", "acceptedAnswer": {"@type": "Answer", "text": "Yes. Fill in the form and the walkthrough film, the 3D layout and the brochure open straight away."}}]}]</script>
 </head>
@@ -598,14 +624,17 @@ body:not(.unlocked) .ams li:nth-child(n+2){filter:blur(6px);opacity:.7;user-sele
 </header>
 
 <section class="film" id="top" data-page="home" aria-label="Shubham Eleven" data-cta-zone>
- <img class="kb kb2" src="img/r24.webp" srcset="img/r24-1200.webp 1200w, img/r24.webp 2400w" sizes="100vw" alt="" aria-hidden="true">
- <img class="kb kb1" src="img/r26.webp" srcset="img/r26-1200.webp 1200w, img/r26.webp 2400w" sizes="100vw" alt="Shubham Eleven from above: rows of garden-facing plots and the clubhouse, set among trees beside the main road" fetchpriority="high">
+ <div class="stage">
+ <img class="base" src="img/land.webp" srcset="img/land-1200.webp 1440w, img/land.webp 2880w" sizes="(max-aspect-ratio:16/9) 178vh, 100vw" alt="Drone photograph of the Shubham Eleven site and the hills beyond it, before it is built" fetchpriority="high">
+ <img class="after" src="img/land-end.webp" srcset="img/land-end-1200.webp 1200w, img/land-end.webp 1920w" sizes="(max-aspect-ratio:16/9) 178vh, 100vw" alt="The same land with Shubham Eleven built: rows of garden-facing plots and the clubhouse" loading="lazy">
+ <canvas aria-hidden="true"></canvas>
  <div class="in">
   <h1><span class="ln"><span>Shubham</span></span> <span class="ln"><span>Eleven</span></span></h1>
   <p class="tagline">Room to breathe, room to grow.</p>
   <div class="fctas"><a class="btn light" href="#book">Register your interest</a></div>
  </div>
- <p class="ai">MP RERA approved: P-OTH-26-6745. Artist’s impression.</p>
+ <p class="ai"><span class="n1">MP RERA approved: P-OTH-26-6745. This is a real photograph of the site.<br class="ph"> Scroll to see it built.</span><span class="n2">MP RERA approved: P-OTH-26-6745. Artist’s impression<br class="ph"> on a real photograph of the site.</span></p>
+ </div>
 </section>
 
 <section class="why" id="why" data-page="home">
@@ -627,10 +656,12 @@ body:not(.unlocked) .ams li:nth-child(n+2){filter:blur(6px);opacity:.7;user-sele
  <figure class="plan" id="plan">
   <div class="arch" id="arch" data-full-for="#archpic">
    <img id="archpic" src="img/r11b.webp" srcset="img/r11b-1200.webp 1200w, img/r11b.webp 2400w" sizes="(max-width:700px) 151vw, 100vw" alt="A palm-lined garden with a pickleball court between two rows of plots. An arch marked 100 ft rises from a gate on one side, passes behind the palms and lands at the gate opposite" width="2400" height="1350" loading="lazy">
-   <svg viewBox="0 0 1400 787.5" aria-hidden="true"><defs><path id="archtxt"/></defs><circle class="ring"/><circle class="ring"/><path class="a2"/><path class="a1"/><circle class="foot"/><circle class="foot"/><text><textPath href="#archtxt" startOffset="50%">100 ft</textPath></text></svg>
+   <svg viewBox="0 0 1400 787.5" aria-hidden="true"><defs><path id="archtxt"/></defs><circle class="ring"/><circle class="ring"/><path class="a2"/><path class="a1"/><circle class="foot"/><circle class="foot"/></svg>
    <img class="palms" src="img/palms.webp" alt="" aria-hidden="true" loading="lazy">
+   <svg viewBox="0 0 1400 787.5" aria-hidden="true"><text><textPath href="#archtxt" startOffset="50%">100 ft</textPath></text></svg>
+   <button type="button" class="grip" role="slider" aria-label="Distance to the house opposite, in feet" aria-valuemin="30" aria-valuemax="100" aria-valuenow="100"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 6l-6 6 6 6M15 6l6 6-6 6"/></svg></button>
   </div>
-  <div class="cap0"></div>
+  <figcaption class="cap0 wrap" id="archcap" data-a="About 30 ft: where the house opposite stands in most colonies." data-b="100 ft at Shubham Eleven. Drag the end of the arch to compare.">100 ft at Shubham Eleven. Drag the end of the arch to compare.</figcaption>
  </figure>
 </section>
 
@@ -745,7 +776,7 @@ body:not(.unlocked) .ams li:nth-child(n+2){filter:blur(6px);opacity:.7;user-sele
 </section>
 
 <section class="vsplit" id="visit-form" data-page="visit" data-cta-zone>
- <div class="vpic"><img src="img/g06.webp" srcset="img/g06-1200.webp 1200w, img/g06.webp 2400w" sizes="(max-width:700px) 100vw, 88vh" width="2400" height="1350" alt="The Shubham Eleven gate at night, with its lit lanterns, flowering pergola and fountain"></div>
+ <div class="vpic"><img src="img/gate-off.webp" srcset="img/gate-off-1200.webp 1200w, img/gate-off.webp 2400w" sizes="(max-width:700px) 100vw, 88vh" width="2400" height="1350" alt="The Shubham Eleven gate in the evening, with its flowering pergola and fountain. Its lamps come on as the form is filled in" loading="lazy"><img class="lit" src="img/g06.webp" srcset="img/g06-1200.webp 1200w, img/g06.webp 2400w" sizes="(max-width:700px) 100vw, 88vh" width="2400" height="1350" alt="" aria-hidden="true" loading="lazy"></div>
  <div class="vside">
   <h2>Feel it first.</h2>
   <p class="hi">Dekhiye mat. Mehsoos kijiye.</p>
@@ -848,6 +879,8 @@ body:not(.unlocked) .ams li:nth-child(n+2){filter:blur(6px);opacity:.7;user-sele
  <div class="cap"><b id="lbTitle"></b><span id="lbText"></span></div>
 </div>
 
+<div id="gate" role="dialog" aria-modal="true" aria-label="Welcome to Shubham Eleven" tabindex="-1" hidden><img class="far" data-src="img/g06.webp" data-set="img/g06-1200.webp 1200w, img/g06.webp 2400w" sizes="(max-aspect-ratio:16/9) 178vh, 100vw" alt=""><img class="lay" data-src="img/inv.webp" data-set="img/inv-1200.webp 1200w, img/inv.webp 2780w" sizes="(max-aspect-ratio:14/10) 142vh, 100vw" alt="The Shubham Eleven layout in 3D, with every plot numbered"><h2></h2><div class="gend" hidden><a class="btn solid" data-link="inventory" href="https://inventory.convrse.ai/inventory?project=shubham-eleven-explore" target="_blank" rel="noopener">Open the 3D layout</a><button type="button" class="btn line gx">See everything else</button></div></div>
+
 <template id="formTpl">
  <form novalidate>
   <label class="field"><span>Full name</span><input name="name" autocomplete="name" required></label>
@@ -905,7 +938,7 @@ document.addEventListener('click', async e => {
  document.addEventListener('click', e => { const a = e.target.closest('a[href^="#"]'); if (!a) return; const h = a.getAttribute('href').slice(1); if (!h) return; e.preventDefault(); const id = h === 'top' ? 'home' : h; if (location.hash === '#' + id) showPage(id); else location.hash = id; document.getElementById('menuBtn').querySelector('.mlab').textContent = 'Menu'; document.getElementById('menuBtn').setAttribute('aria-expanded','false'); });
  const hdr = document.getElementById('hdr');
  let lastY = scrollY;
- const onScroll = () => { const y = scrollY; hdr.classList.toggle('solid', y > innerHeight * 0.6 || ['legal', 'amenities', 'plots', 'location'].includes(document.body.dataset.route) || (document.body.dataset.route === 'visit' && innerWidth > 700)); hdr.classList.toggle('away', y > innerHeight && y > lastY + 4); if (y < lastY - 4 || y < innerHeight) hdr.classList.remove('away'); lastY = y; };
+ const onScroll = () => { const y = scrollY; hdr.classList.toggle('solid', y > (document.body.dataset.route === 'home' ? (document.getElementById('top').offsetHeight - innerHeight) * .33 : innerHeight * .6) || ['legal', 'amenities', 'plots', 'location'].includes(document.body.dataset.route) || (document.body.dataset.route === 'visit' && innerWidth > 700)); const he = document.body.dataset.route === 'home' ? document.getElementById('top').offsetHeight : innerHeight; hdr.classList.toggle('away', y > he && y > lastY + 4); if (y < lastY - 4 || y < he) hdr.classList.remove('away'); lastY = y; };
  addEventListener('scroll', onScroll, { passive: true });
  /* pages: one hash per page, links to sections open their page */
  const PAGES = ['home', 'amenities', 'plots', 'location', 'visit', 'legal'];
@@ -1020,7 +1053,7 @@ document.addEventListener('click', async e => {
    document.querySelectorAll('[data-form]').forEach(c => { c.classList.add('sent'); c.querySelector('.done').focus({ preventScroll: true }); });
    document.querySelectorAll('.wa-lead').forEach(a => { a.href = waLink('Hi, I am interested in Shubham Eleven. Name: ' + lead.name + '. Mobile: ' + lead.mobile + (lead.when ? '. Wants: ' + lead.when : '') + '.'); });
    try { localStorage.setItem('eleven-unlocked', '1'); } catch (e) {}
-   unlock(); toBook(true); if (navigator.vibrate) navigator.vibrate(18);
+   unlock(); toBook(true); welcome(lead.name); if (navigator.vibrate) navigator.vibrate(18);
    });
   });
   card.querySelector('.again').addEventListener('click', () => { card.classList.remove('sent'); f.reset(); f.elements.namedItem('name').focus(); });
@@ -1108,6 +1141,87 @@ document.addEventListener('click', async e => {
    run.onfinish = () => { run = null; if (!opening) { d.open = false; d.dataset.shut = ''; d.classList.remove('shut'); } };
   });
  });
+ /* the opening: the drone photograph of the site, and the colony spreading over that same ground from its gate as the page is scrolled.
+    Both pictures share the same four ground points, so the view moves from the drone's position to the render's while the land changes */
+ {
+  const film = document.getElementById('top'), stage = film.querySelector('.stage'), cv = stage.querySelector('canvas'), note = stage.querySelector('.ai'), gl = !calm && cv.getContext('webgl', { antialias: false, alpha: true, premultipliedAlpha: false });
+  const done = () => { film.classList.add('still'); document.body.classList.remove('landday'); };
+  if (!gl) done(); else {
+   const big = Math.max(innerWidth, innerHeight * 1.2) * Math.min(devicePixelRatio, 2) > 1500, load = s => new Promise((ok, no) => { const i = new Image(); i.onload = () => i.decode().catch(() => {}).then(() => ok(i)); i.onerror = no; i.src = s; });
+   const QR = [[.3194, .1806], [.6333, .1833], [.6639, .3306], [.2694, .3322]], QD = [[.2514, .289], [.709, .3166], [.5883, .429], [.1269, .4002]];
+   const VS = 'attribute vec2 a;void main(){gl_Position=vec4(a,0.,1.);}';
+   const FS = `precision highp float;uniform sampler2D A,B,M;uniform mat3 HA,HB;uniform vec3 V;uniform vec2 S;uniform float T,L;
+    vec2 pr(mat3 h,vec2 p){vec3 q=h*vec3(p,1.);return q.xy/q.z;}
+    void main(){vec2 px=vec2(gl_FragCoord.x,S.y-gl_FragCoord.y);vec2 p=(px-S*.5)/V.z+V.xy;vec2 a=pr(HA,p),b=(pr(HB,p)-vec2(.24,.165))/vec2(.5,.2);
+     vec3 ca=texture2D(A,a*vec2(1.,1.777778)).rgb;ca=mix(ca,pow(ca,vec3(.96))*vec3(1.05,1.02,.95),L);float o=0.,e=0.;vec3 cb=ca;
+     if(b.x>.002&&b.x<.998&&b.y>.002&&b.y<.998){float m=texture2D(M,b).r;cb=texture2D(B,b).rgb;cb=mix(vec3(dot(cb,vec3(.33))),cb,.9)*vec3(1.03,1.03,1.06)+.025;
+      o=smoothstep(m-.006,m+.03,T)*(1.-smoothstep(.6,.8,m));e=o*(1.-o)*4.*(1.-smoothstep(.5,.54,m))*(1.-smoothstep(.5,.6,T));}
+     gl_FragColor=vec4(mix(ca,cb,o)+vec3(1.,.86,.58)*e*.18,1.);}`;
+   const sh = (t, s) => { const x = gl.createShader(t); gl.shaderSource(x, s); gl.compileShader(x); return x; };
+   const pg = gl.createProgram(); gl.attachShader(pg, sh(gl.VERTEX_SHADER, VS)); gl.attachShader(pg, sh(gl.FRAGMENT_SHADER, FS)); gl.linkProgram(pg);
+   if (!gl.getProgramParameter(pg, gl.LINK_STATUS)) done(); else {
+    gl.useProgram(pg); gl.bindBuffer(gl.ARRAY_BUFFER, gl.createBuffer()); gl.bufferData(gl.ARRAY_BUFFER, new Float32Array([-1, -1, 3, -1, -1, 3]), gl.STATIC_DRAW); gl.enableVertexAttribArray(0); gl.bindAttribLocation(pg, 0, 'a'); const la = gl.getAttribLocation(pg, 'a'); gl.enableVertexAttribArray(la); gl.vertexAttribPointer(la, 2, gl.FLOAT, false, 0, 0);
+    const U = n => gl.getUniformLocation(pg, n), u = { HA: U('HA'), HB: U('HB'), V: U('V'), S: U('S'), T: U('T'), L: U('L') };
+    const tex = (i, im) => { gl.activeTexture(gl.TEXTURE0 + i); gl.bindTexture(gl.TEXTURE_2D, gl.createTexture()); gl.texImage2D(gl.TEXTURE_2D, 0, gl.RGB, gl.RGB, gl.UNSIGNED_BYTE, im); [[gl.TEXTURE_WRAP_S, gl.CLAMP_TO_EDGE], [gl.TEXTURE_WRAP_T, gl.CLAMP_TO_EDGE], [gl.TEXTURE_MIN_FILTER, gl.LINEAR], [gl.TEXTURE_MAG_FILTER, gl.LINEAR]].forEach(([k, v]) => gl.texParameteri(gl.TEXTURE_2D, k, v)); };
+    /* the plane-to-plane map that takes four points to four others */
+    const map = (f, g) => { const M = []; f.forEach(([x, y], i) => { const [X, Y] = g[i]; M.push([x, y, 1, 0, 0, 0, -X * x, -X * y, X], [0, 0, 0, x, y, 1, -Y * x, -Y * y, Y]); }); for (let i = 0; i < 8; i++) { let p = i; for (let r = i + 1; r < 8; r++) if (Math.abs(M[r][i]) > Math.abs(M[p][i])) p = r; [M[i], M[p]] = [M[p], M[i]]; for (let r = 0; r < 8; r++) if (r !== i) { const k = M[r][i] / M[i][i]; for (let c = i; c < 9; c++) M[r][c] -= k * M[i][c]; } } const h = M.map((r, i) => r[8] / r[i]); return [h[0], h[3], h[6], h[1], h[4], h[7], h[2], h[5], 1]; };
+    const mix = (a, b, k) => a + (b - a) * k, cl = x => Math.max(0, Math.min(1, x)), ss = (a, b, x) => { const k = cl((x - a) / (b - a)); return k * k * (3 - 2 * k); };
+    let pw = 0, ph = 0, p = 0, raf = 0, on = false, nudge = 0, t0 = 0, last = -1;
+    const draw = () => {
+     const dpr = Math.min(devicePixelRatio, 2), w = Math.round(stage.clientWidth * dpr), h = Math.round(stage.clientHeight * dpr); if (w !== pw || h !== ph) { cv.width = pw = w; cv.height = ph = h; gl.viewport(0, 0, w, h); }
+     const c = ss(.06, .95, p), k = c * .58, q = QD.map(([x, y], i) => [mix(x, QR[i][0], k), mix(y, QR[i][1], k)]), HA = map(q, QD);
+     const cx = (q[0][0] + q[1][0] + q[2][0] + q[3][0]) / 4, cy = (q[0][1] + q[1][1] + q[2][1] + q[3][1]) / 4, base = Math.max(w, h / .5625);
+     /* as close as it needs to be for the photograph to fill the screen, and no closer */
+     const view = z => { const hx = w / z / 2, hy = h / z / 2; return [mix(.45, cx, c), Math.max(hy, Math.min(.5625 - hy, mix(.29, cy + hy * .16, c))), hx, hy]; };
+     const fits = z => { const [x, y, a, b] = view(z); return [[-a, -b], [a, -b], [-a, b], [a, b]].every(([i, j]) => { const X = x + i, Y = y + j, r = HA[2] * X + HA[5] * Y + 1, U = (HA[0] * X + HA[3] * Y + HA[6]) / r, V = (HA[1] * X + HA[4] * Y + HA[7]) / r; return r > 0 && U > 0 && U < 1 && V > 0 && V < .5625; }); };
+     let lo = base * mix(1, 1.18, c), hi = base * 3; for (let i = 0; i < 16; i++) { const z = (lo + hi) / 2; if (fits(z)) hi = z; else lo = z; } const z = fits(base * mix(1, 1.18, c)) ? base * mix(1, 1.18, c) : hi, [fx, fy] = view(z);
+     gl.uniformMatrix3fv(u.HA, false, HA); gl.uniformMatrix3fv(u.HB, false, map(q, QR)); gl.uniform3f(u.V, fx, fy, z); gl.uniform2f(u.S, w, h);
+     gl.uniform1f(u.T, mix(-.05, .62, ss(.05, .84, p))); gl.uniform1f(u.L, ss(.2, .9, p)); gl.drawArrays(gl.TRIANGLES, 0, 3);
+     film.style.setProperty('--k', ss(.12, .6, p).toFixed(3));
+    };
+    const want = () => { const r = Math.max(1, film.offsetHeight - innerHeight); return cl(scrollY / r); };
+    const tick = t => {
+     raf = 0; if (film.hidden) return; const s = want(); nudge = s < .02 ? ss(0, 1, (t - t0 - 1500) / 3200) * .22 : nudge * .96;
+     const g = Math.max(s, nudge); p += (g - p) * .13; if (Math.abs(g - p) < .0004) p = g;
+     if (p !== last) { draw(); last = p; }
+     document.body.classList.toggle('landday', scrollY < film.offsetHeight - 90 && document.body.dataset.route === 'home'); const b = p > .5; if (note.dataset.b !== String(b)) { note.dataset.b = b; note.classList.toggle('built', b); }
+     if (scrollY < film.offsetHeight) raf = requestAnimationFrame(tick);
+    };
+    const wake = () => { if (on && !raf && !film.hidden) raf = requestAnimationFrame(tick); };
+    const s = big ? '' : '-1200';
+    Promise.all([load('img/land' + s + '.webp'), load('img/land-r' + s + '.webp'), load('img/land-m.webp')]).then(im => { im.forEach((x, i) => tex(i, x)); [['A', 0], ['B', 1], ['M', 2]].forEach(([n, i]) => gl.uniform1i(U(n), i)); on = true; t0 = performance.now(); p = want(); draw(); cv.style.opacity = 1; wake(); }).catch(done);
+    cv.addEventListener('webglcontextlost', e => { e.preventDefault(); on = false; done(); });
+    addEventListener('scroll', wake, { passive: true }); addEventListener('resize', () => { last = -1; wake(); }); addEventListener('hashchange', () => setTimeout(() => { last = -1; wake(); }, 220));
+   }
+  }
+ }
+ /* the gate beside the form: its lamps come on as the form is filled in, or as a hand passes over it.
+    When the form is sent every lamp is lit, the visitor is welcomed by name and goes in through the gate to the layout */
+ const welcome = (() => {
+  const box = document.querySelector('.vpic'), form = document.querySelector('.vside form'); let hand = 0, level = 0, to = 0, raf = 0;
+  const at = () => { const e = form.elements, d = e.namedItem('mobile').value.replace(/\D/g, '').length; return .16 + (e.namedItem('name').value.trim().length > 1 ? .28 : 0) + Math.min(10, d) / 10 * .28 + (e.namedItem('consent').checked ? .28 : 0); };
+  const paint = () => box.style.setProperty('--l', (level * 125 - 25).toFixed(2) + '%');
+  const tick = () => { level += (to - level) * .07; if (Math.abs(to - level) < .001) { level = to; raf = 0; } else raf = requestAnimationFrame(tick); paint(); };
+  const go = () => { to = document.body.classList.contains('unlocked') ? 1 : Math.max(hand, at()); if (calm) { level = to; paint(); } else if (!raf) raf = requestAnimationFrame(tick); };
+  form.addEventListener('input', go); form.addEventListener('reset', () => setTimeout(go));
+  box.addEventListener('pointermove', e => { const r = box.getBoundingClientRect(); hand = Math.max(0, Math.min(1, (e.clientX - r.left) / r.width + .08)); go(); }); box.addEventListener('pointerleave', () => { hand = 0; go(); });
+  new IntersectionObserver(es => { if (es[0].isIntersecting) setTimeout(go, 500); }).observe(box); paint();
+  return name => {
+   to = level = 1; paint(); if (calm || !Element.prototype.animate) return;
+   const g = document.getElementById('gate'), first = (name.trim().split(/\s+/)[0] || '').replace(/[^\p{L}\p{M}.'’-]/gu, '').slice(0, 16), [far, lay] = g.querySelectorAll('img'), h = g.querySelector('h2'), foot = g.querySelector('.gend'), was = document.activeElement;
+   h.textContent = first ? 'Welcome, ' + first[0].toUpperCase() + first.slice(1) : 'Welcome'; g.hidden = false; document.body.style.overflow = 'hidden'; [far, lay].forEach(i => { if (i.dataset.src) { i.srcset = i.dataset.set; i.src = i.dataset.src; delete i.dataset.src; } });
+   const end = () => { if (g.hidden) return; g.animate([{ opacity: 1 }, { opacity: 0 }], { duration: 450, easing: 'ease' }).onfinish = () => { g.hidden = true; g.getAnimations({ subtree: true }).forEach(a => a.cancel()); foot.hidden = true; document.body.style.overflow = ''; const d = document.querySelector('.card .done'); if (d) d.focus({ preventScroll: true }); }; };
+   g.querySelector('.gx').onclick = end; g.onkeydown = e => { if (e.key === 'Escape') end(); };
+   const o = { fill: 'both' }, inn = 'cubic-bezier(.6,0,.25,1)';
+   g.animate([{ opacity: 0 }, { opacity: 1 }], { duration: 600, easing: 'ease' }); g.focus({ preventScroll: true });
+   h.animate([{ opacity: 0, transform: 'translateY(30px)' }, { opacity: 1, transform: 'none' }], { ...o, duration: 1000, delay: 450, easing: 'cubic-bezier(.16,1,.3,1)' });
+   Promise.all([far.decode().catch(() => {}), new Promise(r => setTimeout(r, 2100))]).then(() => {
+    h.animate([{ opacity: 1, transform: 'none' }, { opacity: 0, transform: 'scale(1.25)' }], { ...o, duration: 700, easing: 'ease-in' });
+    far.animate([{ transform: 'scale(1.04)' }, { transform: 'scale(3)' }], { ...o, duration: 2500, easing: inn });
+    lay.animate([{ opacity: 0, transform: 'scale(1.5)' }, { opacity: 0, offset: .4 }, { opacity: 1, offset: .72 }, { opacity: 1, transform: 'none' }], { ...o, duration: 2700, easing: inn }).onfinish = () => { if (g.hidden) return; foot.hidden = false; foot.animate([{ opacity: 0, transform: 'translateY(16px)' }, { opacity: 1, transform: 'none' }], { duration: 600, easing: 'cubic-bezier(.16,1,.3,1)' }); foot.querySelector('a').focus({ preventScroll: true }); };
+   });
+  };
+ })();
  /* amenities: the headings never move; the list and the photo change in place, in the direction of the choice */
  {
   const box = document.querySelector('.amt'), tabs = [...box.children], lists = [...document.querySelectorAll('.ams ul')], pics = [...document.querySelectorAll('.ami img')];
@@ -1131,7 +1245,7 @@ document.addEventListener('click', async e => {
  /* gate to plot: an endless strip. Every move, by itself or by hand, starts from the speed it already has and eases to a stop */
  {
   const tr = document.querySelector('.wtrack'), strip = tr.querySelector('.strip'), slides = [...tr.querySelectorAll('.slide')], n = slides.length, ims = slides.map(s => s.querySelector('img')), caps = slides.map(s => s.querySelector('figcaption')), dots = [...document.querySelectorAll('.wdots i')];
-  const HOLD = 3600, mod = k => ((k % n) + n) % n;
+  const HOLD = 1900, mod = k => ((k % n) + n) % n;
   let pos = 0, v = 0, to = 0, w = 1, left = 1.2, raf = 0, last = 0, held = 0, seen = false, plan = null, drag = null, wheel = null, was = -1, ready = false;
   const draw = () => slides.forEach((s, i) => {
    let d = mod(i - pos); if (d > n - left) d -= n;
@@ -1147,11 +1261,11 @@ document.addEventListener('click', async e => {
    const dt = Math.min(.05, (t - last) / 1000 || .016); last = t;
    if (plan) { const m = plan; m.t = Math.min(m.T, m.t + dt); const s = m.t / m.T; pos = m.p + m.a * s + m.c * s ** 3 + m.d * s ** 4 + m.e * s ** 5; v = (m.a + 3 * m.c * s * s + 4 * m.d * s ** 3 + 5 * m.e * s ** 4) / m.T; if (s === 1) { pos = to = mod(to); v = 0; plan = null; } draw(); dot(0, 1 - s); }
    else if (drag || wheel) draw();
-   else if (seen && !calm && !document.hidden) { if (ready) held += dt * 1000; dot(Math.min(1, held / HOLD)); if (held >= HOLD) glideTo(to + 1, 1500); }
+   else if (seen && !calm && !document.hidden) { if (ready) held += dt * 1000; dot(Math.min(1, held / HOLD)); if (held >= HOLD) glideTo(to + 1, 1050); }
    raf = plan || drag || wheel || (seen && !calm) ? requestAnimationFrame(tick) : 0;
   };
   const wake = () => { if (!raf) { last = performance.now(); raf = requestAnimationFrame(tick); } };
-  const go = d => glideTo(Math.round(plan ? to : pos) + d, 1100);
+  const go = d => glideTo(Math.round(plan ? to : pos) + d, 800);
   document.querySelectorAll('.wbtn').forEach(b => b.addEventListener('click', () => go(Number(b.dataset.dir))));
   dots.forEach((d, i) => d.parentNode.addEventListener('click', () => { let k = i - mod(to); if (k > n / 2) k -= n; if (k < -n / 2) k += n; if (k) go(k); }));
   tr.addEventListener('keydown', e => { const d = e.key === 'ArrowRight' ? 1 : e.key === 'ArrowLeft' ? -1 : 0; if (d) { e.preventDefault(); go(d); } });
@@ -1169,7 +1283,7 @@ document.addEventListener('click', async e => {
    v = z && t - z[0] < 60 && z[0] > a[0] ? Math.max(-4, Math.min(4, (z[1] - a[1]) / (z[0] - a[0]) * 1000)) : 0;
    const aim = pos + v * .2 - base; settle(base + (Math.abs(aim) > .18 ? Math.sign(aim) : 0));
   };
-  addEventListener('pointerup', up); addEventListener('pointercancel', up); tr.addEventListener('dragstart', e => e.preventDefault());
+  addEventListener('pointerup', up); addEventListener('pointercancel', up); tr.addEventListener('dragstart', e => e.preventDefault()); tr.addEventListener('scroll', () => { tr.scrollLeft = 0; });
   /* two fingers on a trackpad: one swipe, one picture */
   let idle = 0;
   tr.addEventListener('wheel', e => {
@@ -1184,35 +1298,50 @@ document.addEventListener('click', async e => {
   new IntersectionObserver(es => { seen = es[es.length - 1].isIntersecting; if (seen) wake(); }, { threshold: .35 }).observe(tr);
   new ResizeObserver(size).observe(tr); size(); dot(calm ? 1 : 0);
  }
- /* 100 ft: leaves one gate, passes behind the palms, lands at the gate opposite. Then it can be nudged with the pointer */
+ /* 30 ft, then 100 ft: the arch first lands where the house opposite stands in most colonies, then crosses the whole garden to the real gate opposite.
+    Its far end can be dragged to feel the difference */
  {
-  const box = document.getElementById('arch'), q = s => [...box.querySelectorAll(s)], [a1] = q('.a1'), [a2] = q('.a2'), tp = document.getElementById('archtxt'), txt = box.querySelector('text'), rings = q('.ring'), feet = q('.foot');
-  const L = [240, 561], R = [1090, 540], K = .5523; let lift = 0, vl = 0, lean = 0, ve = 0, tl = 0, te = 0, prog = calm ? 1 : 0, raf = 0, last = 0, start = 0, landed = calm;
-  const curve = o => { const ax = 665 + lean, ay = 226 - lift - o, lx = L[0] - o * .55, rx = R[0] + o * .55; return 'M' + lx + ' ' + L[1] + 'C' + lx + ' ' + (L[1] - (L[1] - ay) * K) + ' ' + (ax - (ax - lx) * K) + ' ' + ay + ' ' + ax + ' ' + ay + 'C' + (ax + (rx - ax) * K) + ' ' + ay + ' ' + rx + ' ' + (R[1] - (R[1] - ay) * K) + ' ' + rx + ' ' + R[1]; };
+  const box = document.getElementById('arch'), q = s => [...box.querySelectorAll(s)], [a1] = q('.a1'), [a2] = q('.a2'), tp = document.getElementById('archtxt'), txt = box.querySelector('text'), tpath = box.querySelector('textPath'), rings = q('.ring'), feet = q('.foot'), hd = box.querySelector('.grip'), cap = document.getElementById('archcap');
+  const L = [240, 561], K = .5523, W = 850; let f = calm ? 100 : 30, vf = 0, tf = f, lift = 0, vl = 0, lean = 0, ve = 0, tl = 0, te = 0, prog = calm ? 1 : 0, raf = 0, last = 0, start = 0, landed = calm, free = calm, held = null, back = 0;
+  const foot = () => [L[0] + W * f / 100, L[1] - 21 * f / 100];
+  const curve = o => { const g = f / 100, R = foot(), ax = (L[0] + R[0]) / 2 + lean * g, ay = L[1] - 335 * g - lift * g - o, lx = L[0] - o * .55, rx = R[0] + o * .55; return 'M' + lx + ' ' + L[1] + 'C' + lx + ' ' + (L[1] - (L[1] - ay) * K) + ' ' + (ax - (ax - lx) * K) + ' ' + ay + ' ' + ax + ' ' + ay + 'C' + (ax + (rx - ax) * K) + ' ' + ay + ' ' + rx + ' ' + (R[1] - (R[1] - ay) * K) + ' ' + rx + ' ' + R[1]; };
   const put = (c, p, r) => { c.setAttribute('cx', p[0]); c.setAttribute('cy', p[1]); c.setAttribute('r', r); };
+  let said = '';
   const draw = () => {
-   a1.setAttribute('d', curve(0)); a2.setAttribute('d', curve(-15)); tp.setAttribute('d', curve(26));
+   const R = foot(); a1.setAttribute('d', curve(0)); a2.setAttribute('d', curve(-15)); tp.setAttribute('d', curve(26));
    [[a1, prog], [a2, Math.max(0, prog * 1.12 - .12)]].forEach(([p, k]) => { if (k >= 1) p.style.strokeDasharray = ''; else { const n = p.getTotalLength(); p.style.strokeDasharray = n * k + ' ' + n; } p.style.visibility = k <= .002 ? 'hidden' : ''; });
-   put(feet[0], L, prog > 0 ? 9 : 0); put(feet[1], R, landed ? 9 : 0);
-   const o = Math.max(0, Math.min(1, (prog - .5) * 4)); txt.style.opacity = o;
+   put(feet[0], L, prog > 0 ? 9 : 0); put(feet[1], R, prog >= 1 ? 9 : 0);
+   txt.style.opacity = Math.max(0, Math.min(1, (prog - .5) * 3)); txt.style.setProperty('--g', (.7 + .3 * f / 100).toFixed(3)); const n = Math.round(Math.min(100, f)) + ' ft'; if (tpath.textContent !== n) tpath.textContent = n;
+   hd.style.left = R[0] / 14 + '%'; hd.style.top = R[1] / 7.875 + '%';
+   const c = f < 50 ? cap.dataset.a : cap.dataset.b; if (c !== said) { said = c; cap.textContent = c; }
   };
-  const ring = i => { put(rings[i], i ? R : L, 9); if (!calm) rings[i].animate([{ r: '9px', opacity: .95 }, { r: '54px', opacity: 0 }], { duration: 1100, easing: 'cubic-bezier(.16,1,.3,1)' }); };
+  const ring = (i, p) => { put(rings[i], p, 9); if (!calm) rings[i].animate([{ r: '9px', opacity: .95 }, { r: '54px', opacity: 0 }], { duration: 1100, easing: 'cubic-bezier(.16,1,.3,1)' }); };
   const ease = x => x < .5 ? 4 * x * x * x : 1 - Math.pow(-2 * x + 2, 3) / 2;
   const tick = t => {
    const dt = Math.min(.032, (t - last) / 1000 || .016); last = t;
-   if (!landed && start) { const k = Math.min(1, (t - start) / 1700); prog = ease(k); if (k === 1) { landed = true; ring(1); vl = 150; } }
-   for (let k = 0; k < 2; k++) { const h = dt / 2; vl += ((tl - lift) * 150 - vl * 9) * h; lift += vl * h; ve += ((te - lean) * 120 - ve * 9) * h; lean += ve * h; }
+   if (!landed && start) {
+    const e = t - start; prog = ease(Math.max(0, Math.min(1, e / 750)));
+    if (e > 1900) { const k = Math.min(1, (e - 1900) / 1700); f = 30 + 70 * ease(k); if (k === 1) { landed = free = true; tf = 100; ring(1, foot()); vl = 150; hd.classList.add('on'); } }
+   }
+   if (free) for (let k = 0; k < 2; k++) { const h = dt / 2, s = held ? 420 : 90, d = held ? 38 : 15; vf += ((tf - f) * s - vf * d) * h; f = Math.max(26, Math.min(104, f + vf * h)); vl += ((tl - lift) * 150 - vl * 9) * h; lift += vl * h; ve += ((te - lean) * 120 - ve * 9) * h; lean += ve * h; }
    draw();
-   const still = landed && Math.abs(vl) + Math.abs(ve) < .2 && Math.abs(tl - lift) + Math.abs(te - lean) < .1;
+   const still = landed && !held && Math.abs(vf) + Math.abs(vl) + Math.abs(ve) < .2 && Math.abs(tf - f) + Math.abs(tl - lift) + Math.abs(te - lean) < .1;
    raf = still ? 0 : requestAnimationFrame(tick);
   };
   const wake = () => { if (!raf) { last = performance.now(); raf = requestAnimationFrame(tick); } };
-  draw();
+  const home = ms => { clearTimeout(back); back = setTimeout(() => { tf = 100; vl = 60; wake(); }, ms); };
+  const set = v => { tf = Math.max(30, Math.min(100, v)); if (calm) { f = tf; draw(); } else wake(); };
+  draw(); if (calm) hd.classList.add('on');
+  hd.addEventListener('click', e => e.stopPropagation());
+  hd.addEventListener('pointerdown', e => { e.stopPropagation(); clearTimeout(back); held = { x: e.clientX, f }; tl = te = 0; hd.classList.add('held'); try { hd.setPointerCapture(e.pointerId); } catch (x) {} wake(); });
+  hd.addEventListener('pointermove', e => { if (!held) return; set(held.f + (e.clientX - held.x) / (box.offsetWidth * W / 1400) * 100); });
+  const drop = () => { if (!held) return; held = null; hd.classList.remove('held'); ring(1, foot()); if (tf < 99) home(1500); wake(); };
+  hd.addEventListener('pointerup', drop); hd.addEventListener('pointercancel', drop);
+  hd.addEventListener('keydown', e => { const d = e.key === 'ArrowLeft' ? -10 : e.key === 'ArrowRight' ? 10 : 0; if (!d) return; e.preventDefault(); set(tf + d); hd.setAttribute('aria-valuenow', Math.round(tf)); if (!calm) home(2600); });
   if (!calm) {
-   new IntersectionObserver((es, io) => { if (!es.some(e => e.isIntersecting)) return; io.disconnect(); const pic = document.getElementById('archpic'), run = () => { start = performance.now() + 250; ring(0); wake(); }; pic.complete ? run() : pic.addEventListener('load', run, { once: true }); }, { threshold: .55 }).observe(box);
-   box.addEventListener('pointermove', e => { if (!landed || e.pointerType === 'touch') return; const r = box.getBoundingClientRect(), x = (e.clientX - r.left) / r.width - .475, y = (e.clientY - r.top) / r.height; te = x * 90; tl = Math.max(-10, 26 - y * 40); wake(); });
+   new IntersectionObserver((es, io) => { if (!es.some(e => e.isIntersecting)) return; io.disconnect(); const pic = document.getElementById('archpic'), run = () => { start = performance.now() + 200; ring(0, L); wake(); }; pic.complete ? run() : pic.addEventListener('load', run, { once: true }); }, { threshold: .55 }).observe(box);
+   box.addEventListener('pointermove', e => { if (!landed || held || e.pointerType === 'touch') return; const r = box.getBoundingClientRect(), x = (e.clientX - r.left) / r.width - .475, y = (e.clientY - r.top) / r.height; te = x * 90; tl = Math.max(-10, 26 - y * 40); wake(); });
    box.addEventListener('pointerleave', () => { te = tl = 0; wake(); });
-   box.addEventListener('pointerdown', () => { if (landed) { vl += 130; wake(); } });
   }
  }
  /* headings rise a line at a time, photos uncover, plot sizes grow from the road line. Each once, as it is reached */
@@ -1233,9 +1362,6 @@ document.addEventListener('click', async e => {
   on('.ngrid a, .bento .im, .atlas, .lockbox, .screen', photo);
   on('.stats, .hlist', row);
   on('.sizes', el => { el.classList.remove('pre'); [...el.children].forEach((c, k) => { c.querySelector('i').animate([{ transform: 'scaleY(0)' }, { transform: 'scaleY(1.035)', offset: .72 }, { transform: 'none' }], { duration: 1150, delay: k * 130, easing: 'cubic-bezier(.3,.8,.25,1)', fill: 'backwards' }); c.querySelectorAll('b,span').forEach(b => b.animate([{ opacity: 0, transform: 'translateY(14px)' }, { opacity: 1, transform: 'none' }], { duration: 700, delay: 420 + k * 130, easing: E, fill: 'backwards' })); }); });
-  /* the opening picture stays a moment longer than the words above it */
-  const hero = document.querySelector('.film .in'); let hr = 0;
-  addEventListener('scroll', () => { if (hr || scrollY > innerHeight * 1.1) return; hr = requestAnimationFrame(() => { hr = 0; const k = Math.min(1, scrollY / innerHeight); hero.style.transform = k ? 'translate3d(0,' + (k * 110).toFixed(1) + 'px,0)' : ''; hero.style.opacity = 1 - k * 1.15; }); }, { passive: true });
  }
  /* main buttons lean a little towards the pointer and settle back */
  if (!calm && matchMedia('(hover:hover) and (pointer:fine)').matches) document.querySelectorAll('.btn, .fcta, .wbtn, .play i').forEach(b => {
